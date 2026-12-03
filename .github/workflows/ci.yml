@@ -28,6 +28,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci || npm install
 
+      - name: Instalar dependencias del microservicio de evaluacion
+        run: npm ci --prefix microservicio-evaluacion
+
       - name: Ejecutar pruebas unitarias y de integracion con cobertura
         run: npm run test:coverage
         env:

@@ -1,0 +1,32 @@
+{
+  "name": "microservicio-evaluacion",
+  "version": "1.0.0",
+  "description": "Microservicio independiente para cálculo de métricas avanzadas y generación de reportes PDF a partir de Evaluacion y DetalleEvaluacion del Simulador ICFES.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --coverage --runInBand"
+  },
+  "keywords": [
+    "microservicio",
+    "icfes",
+    "evaluacion",
+    "metricas",
+    "pdf",
+    "express"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pdfkit": "^0.16.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}

@@ -1,16 +1,48 @@
 # Simulador ICFES
 
-Backend del simulador de preguntas ICFES desarrollado con Node.js, Express, Sequelize y MySQL.
+Backend del simulador de preguntas ICFES desarrollado con Node.js, Express, Sequelize y MySQL. Incluye un microservicio independiente para generar reportes PDF de las evaluaciones.
 
-## Inicio rápido
+## Requisitos
 
-1. Crea un archivo `.env` a partir de `.env.example` y configura el acceso a tu MySQL y un `JWT_SECRET` privado.
-2. Ejecuta `npm install` si aún no están instaladas las dependencias.
-3. Ejecuta `npm start` desde la carpeta de este proyecto.
-4. Prueba las rutas desde Postman usando `http://localhost:3000`.
+- Node.js 18 o superior.
+- MySQL.
 
-## Documentación de los cambios
+## Instalación
 
-Consulta [`README_ROLES_Y_MODELOS.md`](README_ROLES_Y_MODELOS.md) para ver los tres roles (`admin`, `estudiante` y `gestor`), la política de permisos, las asociaciones definidas en cada modelo, los endpoints de plantillas y cómo probar el rol gestor. Revisa [`CAMBIOS_REALIZADOS.md`](CAMBIOS_REALIZADOS.md) para el resumen técnico y las comprobaciones realizadas.
+1. Revisa el archivo `.env` de la raíz y configura tu conexión local a MySQL y un `JWT_SECRET` privado.
+2. Instala las dependencias del backend: `npm install`.
+3. Instala las dependencias del microservicio: `npm --prefix microservicio-reportes install`.
 
-**Importante:** haz una copia de seguridad de la base de datos antes de iniciar una versión que modifica el esquema. No compartas tu archivo `.env`; contiene credenciales locales y secretos.
+## Ejecución
+
+Abre dos terminales desde la raíz del proyecto:
+
+**Terminal 1 - backend principal (puerto 3000):**
+
+```bash
+npm start
+```
+
+**Terminal 2 - microservicio de reportes (puerto 4000):**
+
+```bash
+npm run start:reportes
+```
+
+## Generación de reportes
+
+Con un token JWT válido, solicita:
+
+```text
+GET http://localhost:3000/api/evaluaciones/:id/reporte
+```
+
+El backend verifica la propiedad de la evaluación, consulta MySQL y consume el microservicio PDF por HTTP. El navegador o Postman recibe el documento PDF como descarga.
+
+Consulta [`MICROSERVICIO_REPORTES.md`](MICROSERVICIO_REPORTES.md) para la arquitectura, instalación, pruebas, manejo de errores y demostración de la actividad final.
+
+## Seguridad
+
+No compartas los archivos `.env` de la raíz y de `microservicio-reportes`: contienen la contraseña local de MySQL y secretos JWT/servicio. El archivo está excluido de Git mediante `.gitignore`. Antes de publicar el proyecto o compartir el ZIP, reemplaza las credenciales por valores propios y elimina los secretos del paquete.
+
+Consulta [`README_ROLES_Y_MODELOS.md`](README_ROLES_Y_MODELOS.md) para información sobre roles, permisos y modelos. Revisa [`CAMBIOS_REALIZADOS.md`](CAMBIOS_REALIZADOS.md) para conocer los cambios previos del proyecto.

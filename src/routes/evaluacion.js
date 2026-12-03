@@ -8,6 +8,8 @@ const EvaluacionController = require("../controllers/EvaluacionController");
 const PlantillaEvaluacionRepository = require("../repositories/PlantillaEvaluacionRepository");
 const PlantillaEvaluacionService = require("../services/PlantillaEvaluacionService");
 const PlantillaEvaluacionController = require("../controllers/PlantillaEvaluacionController");
+const ReporteService = require("../services/ReporteService");
+const ReporteController = require("../controllers/ReporteController");
 
 module.exports = () => {
     const router = express.Router();
@@ -19,6 +21,9 @@ module.exports = () => {
     const plantillaRepository = new PlantillaEvaluacionRepository();
     const plantillaService = new PlantillaEvaluacionService(plantillaRepository);
     const plantillaController = new PlantillaEvaluacionController(plantillaService);
+
+    const reporteService = new ReporteService();
+    const reporteController = new ReporteController(reporteService);
 
     // Plantillas: los usuarios pueden consultarlas; admin/gestor pueden administrarlas.
     router.get("/plantillas", plantillaController.obtenerTodas);
@@ -48,6 +53,8 @@ module.exports = () => {
     };
 
     router.get("/usuario/:idUsuario/historial", autenticar, propietarioOAdmin("idUsuario"), evaluacionController.obtenerHistorial);
+    // Genera el PDF mediante un microservicio HTTP independiente (puerto 4000).
+    router.get("/:id/reporte", autenticar, verificarPropietarioEvaluacion, reporteController.generar);
     router.get("/:id", autenticar, verificarPropietarioEvaluacion, evaluacionController.obtenerPorId);
     router.post("/:id/respuestas", autenticar, verificarPropietarioEvaluacion, evaluacionController.registrarRespuesta);
     router.put("/:id/finalizar", autenticar, verificarPropietarioEvaluacion, evaluacionController.finalizar);
